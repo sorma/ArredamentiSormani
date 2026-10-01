@@ -42,3 +42,11 @@ next-env.d.ts
 
 # OpenNext
 .open-next
+
+# Local tools and Cloudflare state
+/.wrangler/
+/.npm-cache/
+!.env.example
+/.playwright-browsers/
+/playwright-report/
+/test-results/

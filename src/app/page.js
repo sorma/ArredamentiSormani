@@ -1,32 +1,17 @@
-'use client';
-
-import React, { useEffect, useState } from 'react';
+import { pageMetadata } from '@/lib/metadata';
 import Image from 'next/image';
 import Link from 'next/link';
-import Navbar from '../components/Navbar';
-import Footer from '../components/Footer';
 import styles from './page.module.css';
 
+export const metadata = pageMetadata('/');
+
 export default function Home() {
-  const [showPage, setShowPage] = useState(false);
-
-  useEffect(() => {
-    const timer = setTimeout(() => {
-      setShowPage(true);
-    }, 120);
-
-    return () => clearTimeout(timer);
-  }, []);
-
   return (
     <>
-      <Navbar />
 
       <main className={styles.page}>
         <section
-          className={`${styles.heroSection} ${
-            showPage ? styles.pageVisible : styles.pageHidden
-          }`}
+          className={`${styles.heroSection} page-enter`}
         >
           <div className={styles.heroShell}>
             <div className={styles.heroBackground}>
@@ -214,8 +199,6 @@ export default function Home() {
           </section>
         </div>
       </main>
-
-      <Footer />
     </>
   );
 }

@@ -1,0 +1,192 @@
+.carouselBlock {
+  display: flex;
+  flex-direction: column;
+}
+
+.carouselTop {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.carouselEyebrow {
+  display: inline-block;
+  margin-bottom: 6px;
+  color: #9c7d63;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-weight: 700;
+}
+
+.carouselTitle {
+  margin: 0;
+  font-size: 1.45rem;
+  line-height: 1.1;
+  color: #2f241d;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+}
+
+.controls {
+  display: flex;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.controlBtn {
+  width: 40px;
+  height: 40px;
+  border: 1px solid rgba(255, 248, 240, 0.35);
+  border-radius: 999px;
+  background: rgba(255, 248, 240, 0.15);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  color: #fff8f0;
+  font-size: 1rem;
+  cursor: pointer;
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    transform 0.18s ease;
+}
+
+.controlBtn:hover {
+  background: rgba(255, 248, 240, 0.28);
+  border-color: rgba(255, 248, 240, 0.6);
+  transform: translateY(-1px);
+}
+.carouselViewport {
+  overflow: hidden;
+  border-radius: 22px;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  position: relative;
+  background: #1a1310;
+}
+.carouselTrack {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  will-change: transform;
+}
+
+.trackAnimated {
+  transition: transform 0.48s cubic-bezier(0.25, 0.9, 0.3, 1);
+}
+
+.trackStatic {
+  transition: none;
+}
+.slide {
+  min-width: 100%;
+  height: 100%;
+  flex-shrink: 0;
+  position: relative;
+  overflow: hidden;
+}
+
+.slideImage {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 60%;
+}
+
+.slideOverlay {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  background: linear-gradient(
+    to top,
+    rgba(6, 4, 3, 0.85) 0%,
+    rgba(6, 4, 3, 0.06) 38%,
+    transparent 55%
+  );
+  pointer-events: none;
+}
+
+.slideContent {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 22px 20px;
+  z-index: 3;
+}
+
+.slideCounter {
+  display: inline-block;
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(255, 248, 240, 0.65);
+  font-weight: 700;
+  margin-bottom: 5px;
+}
+
+.slideTitle {
+  margin: 0 0 5px;
+  font-size: clamp(1.15rem, 2vw, 1.55rem);
+  line-height: 1.05;
+  color: #fff8f0;
+  letter-spacing: -0.03em;
+  font-weight: 700;
+}
+
+.slideDesc {
+  margin: 0;
+  color: rgba(255, 248, 240, 0.72);
+  font-size: 0.88rem;
+  line-height: 1.6;
+  max-width: 36ch;
+}
+
+.slideControls {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  display: flex;
+  gap: 8px;
+  z-index: 3;
+}
+.dots {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.dot {
+  width: 7px;
+  height: 7px;
+  border: 0;
+  border-radius: 999px;
+  background: #ccb9a8;
+  cursor: pointer;
+  transition: width 0.2s ease, background-color 0.2s ease;
+}
+
+.dotActive {
+  width: 22px;
+  background: #8f6f57;
+}
+
+@media (max-width: 768px) {
+
+  .carouselViewport {
+    aspect-ratio: 4 / 3;
+    border-radius: 18px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .trackAnimated { transition-duration: 0.01ms; }
+}

@@ -1,12 +1,12 @@
-import React from 'react';
-import Navbar from '../../components/Navbar';
-import Footer from '../../components/Footer';
+import { contacts } from '@/data/site';
+import { pageMetadata } from '@/lib/metadata';
 import styles from './terms.module.css';
+
+export const metadata = pageMetadata('/terms');
 
 export default function TermsPage() {
   return (
     <>
-      <Navbar />
 
       <main className={styles.page}>
         <div className={styles.container}>
@@ -14,9 +14,9 @@ export default function TermsPage() {
             <h1 className={styles.title}>Termini e Condizioni</h1>
             <p className={styles.updated}>Ultimo aggiornamento: Marzo 2026</p>
             <p className={styles.subtitle}>
-              I presenti Termini e Condizioni disciplinano l'accesso e
-              l'utilizzo del sito web di Arredamenti Sormani. La navigazione
-              del sito implica l'accettazione integrale delle presenti condizioni.
+              I presenti Termini e Condizioni disciplinano l&apos;accesso e
+              l&apos;utilizzo del sito web di Arredamenti Sormani. La navigazione
+              del sito implica l&apos;accettazione integrale delle presenti condizioni.
             </p>
           </section>
 
@@ -28,8 +28,7 @@ export default function TermsPage() {
               <p>
                 Il presente sito web ha finalità esclusivamente informative e
                 di presentazione dei servizi, dei prodotti trattati e delle
-                realizzazioni di Arredamenti Sormani, con sede in Via
-                Circonvallazione 14, Asso (CO).
+                realizzazioni di Arredamenti Sormani, con sede in {contacts.address}.
               </p>
               <p>
                 Il sito non consente acquisti online, non raccoglie dati
@@ -42,12 +41,12 @@ export default function TermsPage() {
             <section className={styles.card}>
               <h2>2. Utilizzo del sito</h2>
               <p>
-                L'utente si impegna a utilizzare il sito in modo lecito,
+                L&apos;utente si impegna a utilizzare il sito in modo lecito,
                 corretto e conforme alla normativa vigente.
               </p>
               <p>
                 Non è consentito utilizzare il sito per attività che possano
-                comprometterne il funzionamento, la sicurezza o l'integrità
+                comprometterne il funzionamento, la sicurezza o l&apos;integrità
                 dei contenuti, né tentare di accedere in modo non autorizzato
                 a sezioni riservate o ai sistemi informatici correlati.
               </p>
@@ -65,7 +64,7 @@ export default function TermsPage() {
               </p>
               <p>
                 Le fotografie delle realizzazioni presenti nella sezione
-                "Lavori" ritraggono progetti eseguiti da Arredamenti Sormani e
+                &quot;Lavori&quot; ritraggono progetti eseguiti da Arredamenti Sormani e
                 sono pubblicate con il consenso dei clienti. Tali immagini non
                 possono essere utilizzate, riprodotte o diffuse senza
                 autorizzazione scritta.
@@ -79,12 +78,12 @@ export default function TermsPage() {
                 Il sito cita e visualizza marchi, denominazioni e loghi di
                 aziende terze — tra cui Arredo3, Fratelli Elli, Battistella,
                 Solid Top e Vallmar — a scopo puramente descrittivo e
-                informativo, nell'ambito delle collaborazioni commerciali
+                informativo, nell&apos;ambito delle collaborazioni commerciali
                 intrattenute da Arredamenti Sormani.
               </p>
               <p>
                 Tali marchi sono di esclusiva proprietà dei rispettivi
-                titolari. Arredamenti Sormani è un'azienda indipendente e
+                titolari. Arredamenti Sormani è un&apos;azienda indipendente e
                 non è store ufficiale, rivenditore autorizzato certificato né
                 affiliata commerciale di alcuno dei brand citati. Il
                 riferimento ai marchi non implica alcuna sponsorizzazione,
@@ -104,7 +103,7 @@ export default function TermsPage() {
                 Non vengono raccolti, trattati o conservati dati personali
                 degli utenti tramite il sito. I recapiti pubblicati nella
                 pagina Contatti (telefono ed email) sono forniti per
-                comunicazioni dirette e volontarie da parte dell'utente, e
+                comunicazioni dirette e volontarie da parte dell&apos;utente, e
                 non vengono utilizzati per iniziative di marketing.
               </p>
             </section>
@@ -136,9 +135,9 @@ export default function TermsPage() {
               </p>
               <p>
                 Arredamenti Sormani non è responsabile dei contenuti, della
-                disponibilità, dell'accuratezza o delle politiche sulla
-                privacy adottate da tali siti esterni. L'accesso a siti terzi
-                avviene sotto la piena responsabilità dell'utente.
+                disponibilità, dell&apos;accuratezza o delle politiche sulla
+                privacy adottate da tali siti esterni. L&apos;accesso a siti terzi
+                avviene sotto la piena responsabilità dell&apos;utente.
               </p>
             </section>
 
@@ -148,9 +147,9 @@ export default function TermsPage() {
               <p>
                 Nei limiti consentiti dalla legge, Arredamenti Sormani non
                 potrà essere ritenuta responsabile per danni diretti o
-                indiretti derivanti dall'uso del sito, da eventuali
+                indiretti derivanti dall&apos;uso del sito, da eventuali
                 interruzioni del servizio, da errori presenti nei contenuti o
-                dall'utilizzo di informazioni ivi pubblicate.
+                dall&apos;utilizzo di informazioni ivi pubblicate.
               </p>
             </section>
 
@@ -161,7 +160,7 @@ export default function TermsPage() {
                 Arredamenti Sormani si riserva il diritto di modificare in
                 qualsiasi momento i presenti Termini e Condizioni. Le
                 eventuali modifiche saranno efficaci dalla data di
-                pubblicazione su questa pagina. Si invita l'utente a
+                pubblicazione su questa pagina. Si invita l&apos;utente a
                 consultare periodicamente questa sezione.
               </p>
             </section>
@@ -171,8 +170,8 @@ export default function TermsPage() {
               <h2>10. Legge applicabile e foro competente</h2>
               <p>
                 I presenti Termini e Condizioni sono regolati dalla legge
-                italiana. Per qualsiasi controversia derivante dall'utilizzo
-                del sito o dall'interpretazione dei presenti termini, sarà
+                italiana. Per qualsiasi controversia derivante dall&apos;utilizzo
+                del sito o dall&apos;interpretazione dei presenti termini, sarà
                 competente in via esclusiva il Tribunale di Como, salvo
                 diversa disposizione inderogabile di legge a tutela del
                 consumatore.
@@ -192,8 +191,6 @@ export default function TermsPage() {
           </section>
         </div>
       </main>
-
-      <Footer />
     </>
   );
 }

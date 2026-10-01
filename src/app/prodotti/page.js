@@ -1,63 +1,18 @@
-'use client';
-
-import { useEffect, useState } from 'react';
+import { pageMetadata } from '@/lib/metadata';
+import { categorie } from '@/data/prodotti';
 import Image from 'next/image';
 import Link from 'next/link';
-import Navbar from '../../components/Navbar';
-import Footer from '../../components/Footer';
 import styles from './prodotti.module.css';
 
+export const metadata = pageMetadata('/prodotti');
+
 export default function ProdottiPage() {
-  const [showPage, setShowPage] = useState(false);
-
-  useEffect(() => {
-    const timer = setTimeout(() => {
-      setShowPage(true);
-    }, 120);
-    return () => clearTimeout(timer);
-  }, []);
-
-  const categorie = [
-    {
-      nome: 'Cucine',
-      descrizione:
-        'Progettiamo cucine capaci di unire estetica, funzionalità e qualità dei materiali, con soluzioni studiate per adattarsi in modo armonioso a ogni ambiente.',
-      href: '/cucine',
-      cta: 'Scopri le cucine',
-      brands: [{ nome: 'Arredo3', logo: '/images/Arredo3.webp' }],
-    },
-    {
-      nome: 'Armadi',
-      descrizione:
-        'Proponiamo armadiature eleganti e versatili, pensate per organizzare al meglio la zona notte con finiture curate, modularità e coerenza stilistica.',
-      href: '/armadi',
-      cta: 'Scopri gli armadi',
-      brands: [
-        { nome: 'Elli', logo: '/images/Elli.webp' },
-      ],
-    },
-    {
-      nome: 'Piani da lavoro',
-      descrizione:
-        'Completiamo i progetti cucina con superfici affidabili e attuali, selezionate per offrire resistenza, pulizia formale e continuità estetica.',
-      href: '/piani',
-      cta: 'Scopri i piani da lavoro',
-      brands: [
-        { nome: 'Solid Top', logo: '/images/Solidtop.webp' },
-        { nome: 'Vallmar', logo: '/images/Vallmar.webp' },
-      ],
-    },
-  ];
-
   return (
     <>
-      <Navbar />
 
       <main className={styles.pageWrapper}>
         <div
-          className={`${styles.container} ${
-            showPage ? styles.pageVisible : styles.pageHidden
-          }`}
+          className={`${styles.container} page-enter`}
         >
           <section className={styles.hero}>
             <h1 className={styles.title}>
@@ -119,8 +74,6 @@ export default function ProdottiPage() {
           </p>
         </div>
       </main>
-
-      <Footer />
     </>
   );
 }

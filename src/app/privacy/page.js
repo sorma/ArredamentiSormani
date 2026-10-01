@@ -1,12 +1,12 @@
-import React from 'react';
-import Navbar from '../../components/Navbar';
-import Footer from '../../components/Footer';
+import { contacts } from '@/data/site';
+import { pageMetadata } from '@/lib/metadata';
 import styles from './privacy.module.css';
+
+export const metadata = pageMetadata('/privacy');
 
 export default function PrivacyPolicyPage() {
   return (
     <>
-      <Navbar />
 
       <main className={styles.page}>
         <div className={styles.container}>
@@ -16,7 +16,7 @@ export default function PrivacyPolicyPage() {
             <p className={styles.subtitle}>
               Questa informativa descrive il trattamento dei dati personali
               degli utenti che visitano il sito di Arredamenti Sormani o
-              contattano l'azienda tramite i recapiti pubblicati sul sito,
+              contattano l&apos;azienda tramite i recapiti pubblicati sul sito,
               in conformità al Regolamento (UE) 2016/679 (GDPR).
             </p>
           </section>
@@ -27,13 +27,13 @@ export default function PrivacyPolicyPage() {
               <h2>1. Titolare del trattamento</h2>
               <p>
                 Il Titolare del trattamento è <strong>Arredamenti Sormani</strong>,
-                con sede in Via Circonvallazione 14, Asso (CO).
+                con sede in {contacts.address}.
               </p>
               <p>
                 Per qualsiasi richiesta relativa al trattamento dei dati personali
-                è possibile contattare il Titolare all'indirizzo email{' '}
-                <strong>arredamentisormani@virgilio.it</strong> oppure al numero{' '}
-                <strong>+39 335 8310617</strong>.
+                è possibile contattare il Titolare all&apos;indirizzo email{' '}
+                <strong>{contacts.email}</strong> oppure al numero{' '}
+                <strong>{contacts.phone}</strong>.
               </p>
             </section>
 
@@ -57,7 +57,7 @@ export default function PrivacyPolicyPage() {
               </p>
               <p>
                 Possono inoltre essere trattati i dati comunicati
-                volontariamente dall'utente tramite email o telefono (nome,
+                volontariamente dall&apos;utente tramite email o telefono (nome,
                 recapito, contenuto della richiesta), utilizzati unicamente
                 per rispondere alla comunicazione ricevuta.
               </p>
@@ -84,7 +84,7 @@ export default function PrivacyPolicyPage() {
               </p>
               <p>
                 Il trattamento dei dati comunicati volontariamente via email
-                o telefono si basa sul consenso implicito dell'interessato
+                o telefono si basa sul consenso implicito dell&apos;interessato
                 che instaura la comunicazione (art. 6.1.b GDPR) e sulla
                 necessità di riscontrare la richiesta ricevuta.
               </p>
@@ -109,9 +109,9 @@ export default function PrivacyPolicyPage() {
               <p>
                 Il sito è ospitato su infrastrutture di{' '}
                 <strong>Cloudflare, Inc.</strong> (101 Townsend St, San Francisco,
-                CA 94107, USA), che può trattare dati tecnici di log nell'ambito
+                CA 94107, USA), che può trattare dati tecnici di log nell&apos;ambito
                 della fornitura del servizio di hosting e CDN, in qualità di
-                responsabile del trattamento ai sensi dell'art. 28 GDPR. Il
+                responsabile del trattamento ai sensi dell&apos;art. 28 GDPR. Il
                 trasferimento dei dati verso gli USA avviene nel rispetto delle
                 garanzie previste dal GDPR. Per maggiori informazioni:{' '}
                 <a
@@ -125,7 +125,7 @@ export default function PrivacyPolicyPage() {
               </p>
               <p>
                 La pagina Contatti contiene un collegamento al servizio{' '}
-                <strong>Google Maps</strong> (Google LLC). L'attivazione di
+                <strong>Google Maps</strong> (Google LLC). L&apos;attivazione di
                 tale collegamento comporta il trasferimento di dati a Google
                 secondo la propria{' '}
                 <a
@@ -157,22 +157,22 @@ export default function PrivacyPolicyPage() {
             </section>
 
             <section className={styles.card}>
-              <h2>8. Diritti dell'interessato</h2>
+              <h2>8. Diritti dell&apos;interessato</h2>
               <p>
-                L'utente può esercitare in qualsiasi momento i diritti
+                L&apos;utente può esercitare in qualsiasi momento i diritti
                 previsti dagli artt. 15–22 del GDPR, tra cui: accesso ai
                 propri dati, rettifica, cancellazione, limitazione del
                 trattamento, portabilità e opposizione.
               </p>
               <p>
                 Le richieste possono essere inviate direttamente al Titolare
-                all'indirizzo email{' '}
-                <strong>arredamentisormani@virgilio.it</strong>. Il Titolare
+                all&apos;indirizzo email{' '}
+                <strong>{contacts.email}</strong>. Il Titolare
                 risponderà entro 30 giorni dalla ricezione della richiesta,
                 come previsto dal GDPR.
               </p>
               <p>
-                L'utente ha inoltre il diritto di proporre reclamo al{' '}
+                L&apos;utente ha inoltre il diritto di proporre reclamo al{' '}
                 <strong>Garante per la protezione dei dati personali</strong>{' '}
                 (
                 <a
@@ -197,9 +197,9 @@ export default function PrivacyPolicyPage() {
                 profilazione, tracciamento o marketing di alcun tipo.
               </p>
               <p>
-                Non è richiesto il consenso dell'utente per i cookie
+                Non è richiesto il consenso dell&apos;utente per i cookie
                 strettamente tecnici, ai sensi del Provvedimento del Garante
-                Privacy dell'8 maggio 2014 e delle Linee guida sui cookie
+                Privacy dell&apos;8 maggio 2014 e delle Linee guida sui cookie
                 del 10 giugno 2021.
               </p>
             </section>
@@ -210,15 +210,13 @@ export default function PrivacyPolicyPage() {
                 Arredamenti Sormani si riserva il diritto di modificare la
                 presente informativa in qualsiasi momento. Le modifiche
                 saranno efficaci dalla data di pubblicazione su questa pagina.
-                Si invita l'utente a consultare periodicamente questa sezione.
+                Si invita l&apos;utente a consultare periodicamente questa sezione.
               </p>
             </section>
 
           </section>
         </div>
       </main>
-
-      <Footer />
     </>
   );
 }
