@@ -59,6 +59,8 @@ Il comando esegue lint, build di produzione e test browser. `npm test` richiede 
 
 GitHub Actions esegue gli stessi controlli a ogni push e pull request. Il workflow verifica il progetto e non effettua pubblicazioni.
 
+**Pubblicazione:** Cloudflare è collegato al repository e pubblica automaticamente il sito a ogni push, indipendentemente dall'esito di GitHub Actions. Eseguire `npm run check` prima di fare push. I dettagli sono in [docs/ARCHITETTURA.md](docs/ARCHITETTURA.md#build-e-distribuzione).
+
 ## Build e Cloudflare
 
 ```sh
@@ -72,7 +74,7 @@ Per la preview con l'adattatore OpenNext:
 npm run preview
 ```
 
-La build OpenNext su Windows può richiedere WSL; per riprodurre l'ambiente di distribuzione è preferibile Linux/WSL. Per pubblicare sul Worker configurato in `wrangler.jsonc`, dopo aver configurato l'accesso Cloudflare:
+La build OpenNext su Windows può richiedere WSL; per riprodurre l'ambiente di distribuzione è preferibile Linux/WSL. Per pubblicare manualmente sul Worker configurato in `wrangler.jsonc` (di norma non serve, perché la pubblicazione avviene a ogni push), dopo aver configurato l'accesso Cloudflare:
 
 ```sh
 npm run deploy

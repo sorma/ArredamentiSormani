@@ -25,7 +25,49 @@ src/app/layout.js  avvolge ogni pagina con Navbar + Footer
 src/data/pages.js  ──► metadati di ogni pagina, sitemap.xml
 ```
 
-## Struttura delle cartelle
+## Radice del progetto
+
+### Cartelle
+
+| Cartella | Contenuto |
+| --- | --- |
+| `src/` | Tutto il codice del sito: pagine, componenti, dati e funzioni di supporto (dettaglio nella sezione successiva) |
+| `public/` | File serviti così come sono dalla radice del sito: `images/` contiene foto, loghi e icone (`/images/logo.png` → `public/images/logo.png`); `_headers` imposta la cache degli asset statici su Cloudflare |
+| `tests/` | Test Playwright (`site.spec.mjs`) eseguiti con `npm test` |
+| `docs/` | Documentazione del progetto, incluso questo file |
+| `.github/` | `workflows/ci.yml`: il workflow GitHub Actions che a ogni push e pull request esegue `npm run check` e, se fallisce, salva `test-results/` come artefatto per 7 giorni. Verifica soltanto: la pubblicazione la fa Cloudflare (vedi [Build e distribuzione](#build-e-distribuzione)) |
+
+### File
+
+| File | Contenuto |
+| --- | --- |
+| `README.md` | Avvio locale, comandi, dominio, verifiche e distribuzione |
+| `package.json` | Nome del progetto, versione minima di Node (22), dipendenze e script npm (`dev`, `build`, `start`, `lint`, `test`, `check`, `preview`, `deploy`, `upload`, `cf-typegen`) |
+| `package-lock.json` | Versioni esatte delle dipendenze installate. Generato da npm, non va modificato a mano; `npm ci` lo usa per installazioni riproducibili |
+| `next.config.mjs` | Configurazione di Next.js: disattiva l'ottimizzazione delle immagini (`images.unoptimized`) e, solo in sviluppo, collega `next dev` all'ambiente Cloudflare tramite `initOpenNextCloudflareForDev` |
+| `open-next.config.ts` | Configurazione dell'adattatore OpenNext per Cloudflare. Usa i valori predefiniti; da qui si potrebbe attivare la cache incrementale su R2 |
+| `wrangler.jsonc` | Configurazione del Worker Cloudflare: nome `arredamentisormani`, file d'ingresso `.open-next/worker.js`, data di compatibilità, binding `ASSETS` (file statici), `WORKER_SELF_REFERENCE` e `IMAGES` |
+| `jsconfig.json` | Definisce l'alias `@/` → `src/` per gli import |
+| `eslint.config.mjs` | Regole di lint (`eslint-config-next` con Core Web Vitals) e cartelle generate da ignorare. `npm run lint` non tollera warning |
+| `playwright.config.mjs` | Configurazione dei test: Chromium, server di produzione avviato automaticamente su `127.0.0.1:3100`, tracce conservate solo in caso di errore, retry e worker ridotti in CI |
+| `.env.example` | Modello delle variabili d'ambiente. Contiene `NEXT_PUBLIC_SITE_URL`; va copiato in `.env.local` per sovrascriverla in locale |
+| `.gitignore` | File e cartelle esclusi da Git: dipendenze, build, file `.env*` (tranne `.env.example`), stato locale di Wrangler e risultati dei test |
+
+### Cartelle generate (non versionate)
+
+Sono escluse da Git tramite `.gitignore` e si possono cancellare: vengono ricreate dal comando indicato.
+
+| Cartella | Creata da | Contenuto |
+| --- | --- | --- |
+| `node_modules/` | `npm ci` / `npm install` | Dipendenze installate |
+| `.next/` | `npm run dev`, `npm run build` | Output di Next.js (cache di sviluppo o build di produzione) |
+| `.open-next/` | `npm run preview`, `npm run deploy` | Build trasformata per Cloudflare: il Worker e gli asset da caricare |
+| `.wrangler/` | Wrangler (`dev`, `preview`) | Stato locale dell'emulazione Cloudflare |
+| `test-results/` | `npm test` | Screenshot e tracce dei test; in caso di errore qui si trova la traccia da aprire con `npx playwright show-trace` |
+| `playwright-report/` | Playwright | Eventuale report HTML dei test |
+| `.env.local` | Creato a mano | Variabili d'ambiente locali, mai committate |
+
+## Struttura di `src/`
 
 ```text
 src/
@@ -54,11 +96,6 @@ src/
     lavori.js                  Foto delle realizzazioni (armadi, cucine)
   lib/
     metadata.js                pageMetadata(path): metadati completi di una pagina
-public/
-  images/                      Immagini (WebP) e loghi
-  _headers                     Header di cache per gli asset statici su Cloudflare
-tests/site.spec.mjs            Test Playwright
-docs/                          Documentazione
 ```
 
 L'alias `@/` punta a `src/` (vedi `jsconfig.json`): `import { site } from '@/data/site'`.
@@ -148,6 +185,16 @@ Il titolo diventa `Armadi su misura | Arredamenti Sormani`, tranne la home, che 
 ```text
 next build ──► .next/ ──► opennextjs-cloudflare build ──► .open-next/ ──► wrangler deploy
 ```
+
+**Pubblicazione automatica.** Il repository GitHub è collegato a Cloudflare (Workers Builds, configurato dalla dashboard di Cloudflare e non nel codice): a ogni push Cloudflare esegue la build OpenNext e pubblica il Worker. Il comando manuale `npm run deploy` resta disponibile ma di norma non serve.
+
+Questo processo è **indipendente da GitHub Actions**:
+
+- Cloudflare pubblica anche se i test della CI falliscono. Si ferma solo se fallisce la build stessa.
+- Per questo conviene eseguire `npm run check` in locale prima di fare push su `main`.
+- `NEXT_PUBLIC_SITE_URL` va impostata nelle variabili di **build** del progetto su Cloudflare. Il file `.env.local` non viene caricato su GitHub.
+
+Altri dettagli:
 
 - Tutte le pagine sono prerenderizzate come contenuto statico.
 - `wrangler.jsonc` definisce il Worker `arredamentisormani`, con gli asset statici sul binding `ASSETS`.
