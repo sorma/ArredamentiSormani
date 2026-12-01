@@ -29,8 +29,7 @@ const cataloghi = [
   },
 ];
 
-
-export const brand = {
+const arredo3 = {
   nome: 'Arredo3',
   titolo: 'Arredo3 Cucine',
   logo: '/images/Arredo3.webp',
@@ -43,3 +42,6 @@ export const brand = {
   linkBrand: 'https://www.arredo3.com/company',
   cataloghi,
 };
+
+// Un elemento per marchio, nello stesso formato di armadi.js e piani.js.
+export const brandSections = [arredo3];

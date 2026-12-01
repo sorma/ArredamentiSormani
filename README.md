@@ -2,6 +2,8 @@
 
 Sito vetrina realizzato con Next.js App Router, React e CSS Modules. Le pagine sono renderizzate sul server; solo il menu di navigazione e i caroselli richiedono JavaScript per le interazioni. I contenuti delle pagine restano visibili anche senza JavaScript.
 
+Architettura, regole della struttura e operazioni comuni sono descritte in [docs/ARCHITETTURA.md](docs/ARCHITETTURA.md).
+
 ## Avvio locale
 
 Prerequisiti: Node.js 22 o successivo e npm.
@@ -18,15 +20,16 @@ Aprire http://localhost:3000. Su PowerShell, se le policy bloccano `npm.ps1`, us
 ```text
 src/
   app/          Pagine, layout comune, stili delle pagine, sitemap e robots
-  components/   Navbar, Footer, Carousel, BrandSection e CatalogSection
+  components/   Navbar, Footer, Carousel, BrandPage, BrandSection, CatalogSection e BrandDisclaimer
   data/         Marchi, cataloghi, categorie, realizzazioni, recapiti e navigazione
   lib/          Generazione dei metadati per pagina
 public/images/  Immagini e loghi
 tests/          Test browser di contenuti, SEO, menu e carosello
 .github/        Controlli automatici di integrazione continua
+docs/           Documentazione dell'architettura
 ```
 
-Per modificare un marchio o un catalogo, aggiornare il file corrispondente in `src/data`. Le pagine armadi, cucine e piani usano gli stessi componenti per presentare marchi e cataloghi, mantenendo i rispettivi stili. I dati aziendali e le voci di navigazione sono in `src/data/site.js`.
+Per modificare un marchio o un catalogo, aggiornare il file corrispondente in `src/data`. Le pagine armadi, cucine e piani usano il componente `BrandPage` e gli stessi componenti per presentare marchi e cataloghi, mantenendo i rispettivi stili. I dati aziendali e le voci di navigazione sono in `src/data/site.js`.
 
 Navbar e Footer sono inseriti una volta sola in `src/app/layout.js`. Le pagine contengono il proprio elemento `main`: non aggiungere nuovamente header o footer. Le animazioni di ingresso sono CSS e rispettano `prefers-reduced-motion`.
 
